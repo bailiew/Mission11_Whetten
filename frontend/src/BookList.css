@@ -1,0 +1,99 @@
+/* Page container and background treatment */
+.container {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  border-radius: 14px;
+}
+
+/* Book card layout */
+.project-card {
+  border: 1px solid #d9e2ec;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  background-color: #ffffff;
+  margin: 0 auto 1rem;
+  width: min(840px, 92%);
+  text-align: left;
+  height: 340px;
+  padding: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.project-card .card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0f2d4d;
+  margin: 0.5rem 1rem 0;
+  min-height: 2.9rem;
+  line-height: 1.45rem;
+  line-clamp: 2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-card .card-body {
+  color: #334155;
+  flex: 1;
+  overflow: hidden;
+}
+
+.project-card .list-unstyled {
+  margin-bottom: 0;
+}
+
+.project-card .card-body li {
+  padding: 0.2rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-card .card-body strong {
+  color: #16324f;
+}
+
+/* Pagination button styling */
+.d-flex button {
+  border: 1px solid #b8c7d9;
+  background-color: #ffffff;
+  color: #0f2d4d;
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  min-width: 42px;
+  transition: all 0.15s ease;
+}
+
+.d-flex button:hover:not(:disabled) {
+  background-color: #eef4fb;
+  border-color: #7d9fc1;
+}
+
+.d-flex button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Results-per-page control */
+.results-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: #1e3a5f;
+  margin-bottom: 1.5rem;
+  margin-left: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* Shared select styling */
+select {
+  border: 1px solid #b9c7d6;
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  background-color: #ffffff;
+}
