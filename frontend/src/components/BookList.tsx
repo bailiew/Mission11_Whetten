@@ -17,6 +17,10 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
     const [loading, setLoading] = useState<boolean>(true);
     const navigate = useNavigate();
 
+    useEffect(() => {
+        setPageNum(1);
+    }, [selectedCategories]);
+
     // Fetch books from API whenever paging, sorting, or category filters change
     useEffect(() => {
         const fetchBooks = async () => {
@@ -32,13 +36,13 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
         const data = await response.json();
         setBooks(data.books);
         setTotalItems(data.totalNumBooks);
-        setTotalPages(Math.ceil(totalItems / pageSize));
+        setTotalPages(Math.ceil(data.totalNumBooks / pageSize));
         await new Promise(resolve => setTimeout(resolve, 500));
         setLoading(false);
     };
 
         fetchBooks();
-    }, [pageSize, pageNum, totalItems, sortOrder, selectedCategories]);
+    }, [pageSize, pageNum, sortOrder, selectedCategories]);
 
     return (
         <>
@@ -67,6 +71,8 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
                             <span className="visually-hidden">Loading...</span>
                         </div>
                     </div>
+                ) : books.length === 0 ? (
+                    <p className="text-secondary text-center my-4">No books match the selected categories.</p>
                 ) : (
                 
                 books.map((b) => (
