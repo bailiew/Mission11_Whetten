@@ -15,10 +15,14 @@ public class BookController : ControllerBase
     
     // Returns a page of books with optional title sort direction
     [HttpGet("AllBooks")]
-    public IActionResult GetBooks(int pageSize = 5, int pageNum = 1, string sortOrder = "asc")
+    public IActionResult GetBooks(int pageSize = 5, int pageNum = 1, string sortOrder = "asc", [FromQuery] List<string>? categories = null)
     {
-        // Start with the full book query
         var query = _bookContext.Books.AsQueryable();
+
+        if (categories != null && categories.Any())
+        {
+            query = query.Where(b => categories.Contains(b.Category));
+        }
 
         // Sort by title for consistent page ordering
         query = sortOrder.ToLower() == "desc"
@@ -32,7 +36,7 @@ public class BookController : ControllerBase
             .ToList();
 
         // Send total count so the frontend can build page buttons
-        var totalNumBooks = _bookContext.Books.Count();
+        var totalNumBooks = query.Count();
 
         var someObject = new
         {
@@ -41,5 +45,16 @@ public class BookController : ControllerBase
         };
         
         return Ok(someObject);
+    }
+
+    [HttpGet("GetCategories")]
+    public IActionResult GetCategories()
+    {
+        var categories = _bookContext.Books
+            .Select(b => b.Category)
+            .Distinct()
+            .ToList();
+
+        return Ok(categories);
     }
 }

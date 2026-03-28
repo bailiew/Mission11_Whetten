@@ -1,40 +1,45 @@
-import { useState, useEffect } from "react"
-import { type Book } from "./types/Book"
+import { useState, useEffect } from "react";
+import { type Book } from "../types/Book";
 import "./BookList.css"
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
-// Displays books with server-side paging and title sorting.
-function BookList() {
-
-    // UI state for records, paging, and sort direction.
+function BookList({ selectedCategories }: { selectedCategories: string[] }) 
+    {
+    const [searchParams] = useSearchParams();
     const [books, setBooks] = useState<Book[]>([]);
-    const [pageSize, setPageSize] = useState<number>(5);
-    const [pageNum, setPageNum] = useState<number>(1);
+    const [pageSize, setPageSize] = useState<number>(Number(searchParams.get('pageSize')) || 5);
+    const [pageNum, setPageNum] = useState<number>(Number(searchParams.get('pageNum')) || 1);
+    const [totalItems, setTotalItems] = useState<number>(0);
     const [totalPages, setTotalPages] = useState<number>(0);
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+    const [loading, setLoading] = useState<boolean>(true);
+    const navigate = useNavigate();
 
     useEffect(() => {
-        // Requests the current page from the API whenever paging/sort changes.
         const fetchBooks = async () => {
-            const response = await fetch(
-                `http://localhost:5221/book/AllBooks?pageSize=${pageSize}&pageNum=${pageNum}&sortOrder=${sortOrder}`
-            );
-            if (!response.ok) {
-                throw new Error(`Failed to fetch books: ${response.status}`);
-            }
-            const data = await response.json();
-            setBooks(data.books);
-            setTotalPages(Math.ceil(data.totalNumBooks / pageSize))
-        };
+            
+            setLoading(true);
+            const categoryParams = selectedCategories
+                .map((cat) => `categories=${encodeURIComponent(cat)}`)
+                .join('&');
+
+        const response = await fetch(
+            `http://localhost:5221/book/AllBooks?pageSize=${pageSize}&pageNum=${pageNum}&sortOrder=${sortOrder}${selectedCategories.length ? `&${categoryParams}` : ''}`
+        );
+        const data = await response.json();
+        setBooks(data.books);
+        setTotalItems(data.totalNumBooks);
+        setTotalPages(Math.ceil(totalItems / pageSize));
+        await new Promise(resolve => setTimeout(resolve, 500));
+        setLoading(false);
+    };
 
         fetchBooks();
-    }, [pageSize, pageNum, sortOrder]);
+    }, [pageSize, pageNum, totalItems, sortOrder, selectedCategories]);
 
     return (
         <>
             <div className="container py-4">
-                <h1 className="display-6 fw-semibold mb-1">Book Byte</h1>
-                <p className="text-secondary mb-4">Browse our bookstore catalog.</p>
-
                 <div className="d-flex justify-content-center mb-4">
                     <label className="d-inline-flex align-items-center gap-2 flex-nowrap text-nowrap fw-semibold">
                         Sort by title:
@@ -52,7 +57,16 @@ function BookList() {
                         </select>
                     </label>
                 </div>
-                {books.map((b) => (
+                {/* Bootstrap Spinner - displays spinner while books are loading (Because the database is small and loads quickly I've added some artificial loading time to show proof of concept) */}
+                {loading ? (
+                    <div className="d-flex justify-content-center my-4">
+                        <div className="spinner-border text-primary" role="status">
+                            <span className="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                ) : (
+                
+                books.map((b) => (
                 // display information for each book in database
                 <div className="card project-card" key={b.bookID}>
                     <h3 className="card-title">{b.title}</h3>
@@ -83,24 +97,29 @@ function BookList() {
                                 ${b.price}
                             </li>
                         </ul>
+                        <br/>
+                        <button className='btn btn-success' onClick={() => navigate(`/addToCart/${b.title}/${b.bookID}/${b.price}`, { state: { pageNum, pageSize } })}>Add to Cart</button>
                     </div>
                 </div>
-                ))}
+                ))
+            
+            )}
 
-                <div className="d-flex justify-content-center align-items-center gap-2 flex-wrap my-3">
-
-                <button className="btn btn-outline-primary btn-sm" disabled={pageNum === 1} onClick={() => setPageNum(pageNum - 1)}>Previous</button>
-
-                {/* Create page buttons from total pages returned by the API. */}
-                {[...Array(totalPages)].map((_, i) => (
-                    <button className="btn btn-outline-primary btn-sm" key={i + 1} onClick={() => setPageNum(i + 1)} disabled={pageNum === (i + 1)}>
-                        {i + 1}
-                    </button>
-                ))}
-
-                <button className="btn btn-outline-primary btn-sm" disabled={pageNum === totalPages} onClick={() => setPageNum(pageNum + 1)}>Next</button>
-
-                </div>
+                <nav className="d-flex justify-content-center my-3">
+                    <ul className="pagination pagination-sm">
+                        <li className={`page-item ${pageNum === 1 ? 'disabled' : ''}`}>
+                            <button className="page-link" onClick={() => setPageNum(pageNum - 1)}>Previous</button>
+                        </li>
+                        {[...Array(totalPages)].map((_, i) => (
+                            <li className={`page-item ${pageNum === i + 1 ? 'active' : ''}`} key={i + 1}>
+                                <button className="page-link" onClick={() => setPageNum(i + 1)}>{i + 1}</button>
+                            </li>
+                        ))}
+                        <li className={`page-item ${pageNum === totalPages ? 'disabled' : ''}`}>
+                            <button className="page-link" onClick={() => setPageNum(pageNum + 1)}>Next</button>
+                        </li>
+                    </ul>
+                </nav>
 
                 <label className="results-label d-inline-flex align-items-center gap-2 flex-nowrap text-nowrap">
                     Results per page:

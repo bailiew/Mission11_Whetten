@@ -146,3 +146,4 @@
 /Users/bailiewhetten/Desktop/Mission11_Whetten/backend/obj/Debug/net10.0/Bookstore.API.pdb
 /Users/bailiewhetten/Desktop/Mission11_Whetten/backend/obj/Debug/net10.0/Bookstore.API.genruntimeconfig.cache
 /Users/bailiewhetten/Desktop/Mission11_Whetten/backend/obj/Debug/net10.0/ref/Bookstore.API.dll
+/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/obj/Debug/net10.0/Bookstore.API.sourcelink.json

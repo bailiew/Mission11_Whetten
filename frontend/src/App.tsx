@@ -1,13 +1,22 @@
 import './App.css'
-import BookList from './BookList.tsx'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { CartProvider } from './context/CartContext'
+import BooksPage from './pages/BooksPage'
+import AddToCartPage from './pages/AddToCartPage'
+import CartPage from './pages/CartPage'
 
 function App() {
-
-  // Use BookList component
   return (
-    <>
-      <BookList />
-    </>
+    <CartProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<BooksPage />} />
+          <Route path="/AllBooks" element={<BooksPage />} />
+          <Route path="/addToCart/:title/:bookId/:price" element={<AddToCartPage />} />
+          <Route path="/cart" element={<CartPage />} />
+        </Routes>
+      </Router>
+    </CartProvider>
   )
 }
 
