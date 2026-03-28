@@ -3,8 +3,10 @@ import { type Book } from "../types/Book";
 import "./BookList.css"
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
+// Displays books with server-side paging, sorting, and category filtering
 function BookList({ selectedCategories }: { selectedCategories: string[] }) 
     {
+    // Reads pageNum/pageSize from URL so "Continue Shopping" returns to the correct page
     const [searchParams] = useSearchParams();
     const [books, setBooks] = useState<Book[]>([]);
     const [pageSize, setPageSize] = useState<number>(Number(searchParams.get('pageSize')) || 5);
@@ -15,6 +17,7 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
     const [loading, setLoading] = useState<boolean>(true);
     const navigate = useNavigate();
 
+    // Fetch books from API whenever paging, sorting, or category filters change
     useEffect(() => {
         const fetchBooks = async () => {
             
@@ -98,6 +101,7 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
                             </li>
                         </ul>
                         <br/>
+                        {/* Passes pageNum/pageSize as state so the cart can navigate back to this page */}
                         <button className='btn btn-success' onClick={() => navigate(`/addToCart/${b.title}/${b.bookID}/${b.price}`, { state: { pageNum, pageSize } })}>Add to Cart</button>
                     </div>
                 </div>

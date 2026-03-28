@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 // import './BookFilter.css';
 
+// Fetches book categories from the API and renders checkboxes for filtering
 function CategoryFilter({
     selectedCategories,
     setSelectedCategories,

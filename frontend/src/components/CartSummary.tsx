@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
+// Floating cart widget — shows item count (badge) and total, click to go to cart
 const CartSummary = () => {
   const navigate = useNavigate();
   const { cart } = useCart();

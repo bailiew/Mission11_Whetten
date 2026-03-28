@@ -2,10 +2,12 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import type { CartItem } from '../types/CartItem';
 
+// Displays cart items with quantity, price, subtotal, and total
 function CartPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { cart, removeFromCart, clearCart } = useCart();
+  // Retrieve the page the user was on so "Continue Shopping" returns them there
   const { pageNum, pageSize } = location.state || {};
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 

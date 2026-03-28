@@ -5,6 +5,7 @@ import BooksPage from './pages/BooksPage'
 import AddToCartPage from './pages/AddToCartPage'
 import CartPage from './pages/CartPage'
 
+// Main app component — wraps everything in CartProvider for shared cart state and Router for navigation
 function App() {
   return (
     <CartProvider>

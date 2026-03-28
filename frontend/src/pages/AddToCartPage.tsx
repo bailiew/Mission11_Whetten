@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import { useState } from 'react';
 import type { CartItem } from '../types/CartItem';
 
+// Lets the user choose a quantity and add a book to the cart
 function AddToCartPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -19,6 +20,7 @@ function AddToCartPage() {
       quantity,
     };
     addToCart(newItem);
+    // Forward pageNum/pageSize state so CartPage can navigate back to the right page
     navigate('/cart', { state: location.state });
   };
 
