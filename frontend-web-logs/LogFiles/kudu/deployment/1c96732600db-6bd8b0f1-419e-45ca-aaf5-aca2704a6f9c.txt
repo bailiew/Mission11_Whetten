@@ -1,0 +1,157 @@
+2026-04-04T03:09:58  Fetching changes.
+2026-04-04T03:09:58    Starting  LocalZipHandler
+2026-04-04T03:09:58    Cleaning up temp folders from previous zip deployments and extracting pushed zip file /tmp/zipdeploy/042994a1-0218-4329-b093-bdfbeb7f1fbe.zip (0.49 MB) to /tmp/zipdeploy/extracted
+2026-04-04T03:10:02  Updating submodules.
+2026-04-04T03:10:02  Preparing deployment for commit id '582afce6-0'.
+2026-04-04T03:10:02  PreDeployment: context.CleanOutputPath False
+2026-04-04T03:10:02  PreDeployment: context.OutputPath /home/site/wwwroot
+2026-04-04T03:10:02  Running build. Project type: OneDeploy
+2026-04-04T03:10:03  Copying the manifest
+2026-04-04T03:10:03  Running deployment command...
+2026-04-04T03:10:03    Command: /opt/Kudu/Scripts/parallel_rsync.sh /tmp/zipdeploy/extracted /home/site/wwwroot 8 /tmp/ False False  
+2026-04-04T03:10:03    Run rsync from: /tmp/zipdeploy/extracted/ to: /home/site/wwwroot/ in 8 parallel threads
+2026-04-04T03:10:03    Delete options: clean=False, use manifest=False, directory to ignore=
+2026-04-04T03:10:03    Prev manifest = /opt/Kudu/Scripts/firstDeploymentManifest and next /home/site/deployments/582afce6-086d-4df0-a713-db807f88f7c8/manifest
+2026-04-04T03:10:03    Cleaning up /tmp//filelist.txt and /tmp//splits
+2026-04-04T03:10:03    Creating a list of all files at /tmp//filelist.txt
+2026-04-04T03:10:03    No directory to exclude.
+2026-04-04T03:10:03    Created /tmp//filelist.txt. Total number of files to be synced = 7.
+2026-04-04T03:10:03    Created batches from the list of files. Processing 1 files in each thread
+2026-04-04T03:10:03    Running rsync for filelist /tmp//splits/split.ab from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/
+2026-04-04T03:10:03    Running rsync for filelist /tmp//splits/split.ac from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/
+2026-04-04T03:10:04    Running rsync for filelist /tmp//splits/split.ad from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/
+2026-04-04T03:10:04    Running rsync for filelist /tmp//splits/split.ae from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/
+2026-04-04T03:10:04    Running rsync for filelist /tmp//splits/split.af from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/
+2026-04-04T03:10:04    Running rsync for filelist /tmp//splits/split.aa from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/
+2026-04-04T03:10:04    Running rsync for filelist /tmp//splits/split.ag from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/
+2026-04-04T03:10:04    
+2026-04-04T03:10:04    Number of files: 1 (reg: 1)
+2026-04-04T03:10:04    
+2026-04-04T03:10:04    Number of created files: 1 (reg: 1)
+2026-04-04T03:10:04    Number of files: 1 (reg: 1)
+2026-04-04T03:10:04    Number of created files: 1 (reg: 1)
+2026-04-04T03:10:04    Number of deleted files: 0
+2026-04-04T03:10:04    Number of deleted files: 0
+2026-04-04T03:10:04    Number of regular files transferred: 1
+2026-04-04T03:10:04    Total file size: 404.69K bytes
+2026-04-04T03:10:04    Number of regular files transferred: 1
+2026-04-04T03:10:04    Total transferred file size: 404.69K bytes
+2026-04-04T03:10:04    Literal data: 404.69K bytes
+2026-04-04T03:10:04    Matched data: 0 bytes
+2026-04-04T03:10:04    File list size: 0
+2026-04-04T03:10:04    Total file size: 1.54K bytes
+2026-04-04T03:10:04    File list generation time: 0.001 seconds
+2026-04-04T03:10:04    File list transfer time: 0.000 seconds
+2026-04-04T03:10:04    Total bytes sent: 404.93K
+2026-04-04T03:10:04    Total transferred file size: 1.54K bytes
+2026-04-04T03:10:04    Total bytes received: 35
+2026-04-04T03:10:04    
+2026-04-04T03:10:04    sent 404.93K bytes  received 35 bytes  269.98K bytes/sec
+2026-04-04T03:10:04    Literal data: 1.54K bytes
+2026-04-04T03:10:04    total size is 404.69K  speedup is 1.00
+2026-04-04T03:10:04    Matched data: 0 bytes
+2026-04-04T03:10:04    File list size: 0
+2026-04-04T03:10:04    File list generation time: 0.033 seconds
+2026-04-04T03:10:04    File list transfer time: 0.000 seconds
+2026-04-04T03:10:04    Total bytes sent: 883
+2026-04-04T03:10:04    Total bytes received: 35
+2026-04-04T03:10:04    
+2026-04-04T03:10:04    sent 883 bytes  received 35 bytes  612.00 bytes/sec
+2026-04-04T03:10:04    total size is 1.54K  speedup is 1.67
+2026-04-04T03:10:04    Attempt 1: Rsync for filelist /tmp//splits/split.aa completed with exit code 0
+2026-04-04T03:10:04    
+2026-04-04T03:10:04    Number of files: 1 (reg: 1)
+2026-04-04T03:10:04    Number of created files: 1 (reg: 1)
+2026-04-04T03:10:04    Number of deleted files: 0
+2026-04-04T03:10:04    Number of regular files transferred: 1
+2026-04-04T03:10:04    Total file size: 456 bytes
+2026-04-04T03:10:04    Total transferred file size: 456 bytes
+2026-04-04T03:10:04    Literal data: 456 bytes
+2026-04-04T03:10:05    Matched data: 0 bytes
+2026-04-04T03:10:05    File list size: 0
+2026-04-04T03:10:05    File list generation time: 0.001 seconds
+2026-04-04T03:10:05    File list transfer time: 0.000 seconds
+2026-04-04T03:10:05    Total bytes sent: 445
+2026-04-04T03:10:05    Total bytes received: 35
+2026-04-04T03:10:05    
+2026-04-04T03:10:05    sent 445 bytes  received 35 bytes  320.00 bytes/sec
+2026-04-04T03:10:05    total size is 456  speedup is 0.95
+2026-04-04T03:10:05    Attempt 1: Rsync for filelist /tmp//splits/split.ad completed with exit code 0
+2026-04-04T03:10:05    Attempt 1: Rsync for filelist /tmp//splits/split.ab completed with exit code 0
+2026-04-04T03:10:05    
+2026-04-04T03:10:05    Number of files: 1 (reg: 1)
+2026-04-04T03:10:05    Number of created files: 1 (reg: 1)
+2026-04-04T03:10:05    Number of deleted files: 0
+2026-04-04T03:10:05    Number of regular files transferred: 1
+2026-04-04T03:10:05    Total file size: 109 bytes
+2026-04-04T03:10:05    Total transferred file size: 109 bytes
+2026-04-04T03:10:05    Literal data: 109 bytes
+2026-04-04T03:10:05    Matched data: 0 bytes
+2026-04-04T03:10:05    File list size: 0
+2026-04-04T03:10:05    File list generation time: 0.001 seconds
+2026-04-04T03:10:05    File list transfer time: 0.000 seconds
+2026-04-04T03:10:05    Total bytes sent: 237
+2026-04-04T03:10:05    Total bytes received: 35
+2026-04-04T03:10:05    
+2026-04-04T03:10:05    sent 237 bytes  received 35 bytes  181.33 bytes/sec
+2026-04-04T03:10:05    total size is 109  speedup is 0.40
+2026-04-04T03:10:05    Attempt 1: Rsync for filelist /tmp//splits/split.ac completed with exit code 0
+2026-04-04T03:10:05    
+2026-04-04T03:10:05    Number of files: 2 (reg: 1, dir: 1)
+2026-04-04T03:10:05    Number of created files: 2 (reg: 1, dir: 1)
+2026-04-04T03:10:05    Number of deleted files: 0
+2026-04-04T03:10:05    Number of regular files transferred: 1
+2026-04-04T03:10:05    Total file size: 235.57K bytes
+2026-04-04T03:10:05    Total transferred file size: 235.57K bytes
+2026-04-04T03:10:05    Literal data: 235.57K bytes
+2026-04-04T03:10:05    Matched data: 0 bytes
+2026-04-04T03:10:05    File list size: 0
+2026-04-04T03:10:05    File list generation time: 0.001 seconds
+2026-04-04T03:10:05    File list transfer time: 0.000 seconds
+2026-04-04T03:10:05    Total bytes sent: 35.85K
+2026-04-04T03:10:05    Total bytes received: 38
+2026-04-04T03:10:05    
+2026-04-04T03:10:05    sent 35.85K bytes  received 38 bytes  23.93K bytes/sec
+2026-04-04T03:10:05    total size is 235.57K  speedup is 6.56
+2026-04-04T03:10:05    Attempt 1: Rsync for filelist /tmp//splits/split.af completed with exit code 0
+2026-04-04T03:10:05    
+2026-04-04T03:10:05    Number of files: 1 (reg: 1)
+2026-04-04T03:10:05    Number of created files: 1 (reg: 1)
+2026-04-04T03:10:05    Number of deleted files: 0
+2026-04-04T03:10:05    Number of regular files transferred: 1
+2026-04-04T03:10:05    Total file size: 134 bytes
+2026-04-04T03:10:05    Total transferred file size: 134 bytes
+2026-04-04T03:10:05    Literal data: 134 bytes
+2026-04-04T03:10:05    Matched data: 0 bytes
+2026-04-04T03:10:05    File list size: 0
+2026-04-04T03:10:05    File list generation time: 0.001 seconds
+2026-04-04T03:10:05    File list transfer time: 0.000 seconds
+2026-04-04T03:10:05    Total bytes sent: 261
+2026-04-04T03:10:05    Total bytes received: 35
+2026-04-04T03:10:05    
+2026-04-04T03:10:05    sent 261 bytes  received 35 bytes  197.33 bytes/sec
+2026-04-04T03:10:05    total size is 134  speedup is 0.45
+2026-04-04T03:10:05    Attempt 1: Rsync for filelist /tmp//splits/split.ae completed with exit code 0
+2026-04-04T03:10:05    
+2026-04-04T03:10:05    Number of files: 2 (reg: 1, dir: 1)
+2026-04-04T03:10:06    Number of created files: 1 (reg: 1)
+2026-04-04T03:10:06    Number of deleted files: 0
+2026-04-04T03:10:06    Number of regular files transferred: 1
+2026-04-04T03:10:06    Total file size: 241.59K bytes
+2026-04-04T03:10:06    Total transferred file size: 241.59K bytes
+2026-04-04T03:10:06    Literal data: 241.59K bytes
+2026-04-04T03:10:06    Matched data: 0 bytes
+2026-04-04T03:10:06    File list size: 0
+2026-04-04T03:10:06    File list generation time: 0.001 seconds
+2026-04-04T03:10:06    File list transfer time: 0.000 seconds
+2026-04-04T03:10:06    Total bytes sent: 78.95K
+2026-04-04T03:10:06    Total bytes received: 38
+2026-04-04T03:10:06    
+2026-04-04T03:10:06    sent 78.95K bytes  received 38 bytes  52.66K bytes/sec
+2026-04-04T03:10:06    total size is 241.59K  speedup is 3.06
+2026-04-04T03:10:06    Attempt 1: Rsync for filelist /tmp//splits/split.ag completed with exit code 0
+2026-04-04T03:10:06    Completed successfully in 1 seconds
+2026-04-04T03:10:06  Build completed succesfully.
+2026-04-04T03:10:06  Running post deployment command(s)...
+2026-04-04T03:10:06  Triggering container recycle for OneDeploy by adding/updating restartTrigger.txt to the site root path
+2026-04-04T03:10:06  Deployment successful. deployer = OneDeploy deploymentPath = OneDeploy

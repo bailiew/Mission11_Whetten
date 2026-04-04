@@ -147,3 +147,10 @@
 /Users/bailiewhetten/Desktop/Mission11_Whetten/backend/obj/Debug/net10.0/Bookstore.API.genruntimeconfig.cache
 /Users/bailiewhetten/Desktop/Mission11_Whetten/backend/obj/Debug/net10.0/ref/Bookstore.API.dll
 /Users/bailiewhetten/Desktop/Mission11_Whetten/backend/obj/Debug/net10.0/Bookstore.API.sourcelink.json
+/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/bin/Debug/net10.0/Bookstore.sqlite
+/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/bin/Debug/net10.0/publish/web.config
+/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/bin/Debug/net10.0/publish/appsettings.Development.json
+/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/bin/Debug/net10.0/publish/appsettings.json
+/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/bin/Debug/net10.0/publish/Bookstore.API.deps.json
+/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/bin/Debug/net10.0/publish/Bookstore.API.runtimeconfig.json
+/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/bin/Debug/net10.0/publish/Bookstore.API.staticwebassets.endpoints.json

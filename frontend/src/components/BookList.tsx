@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { type Book } from "../types/Book";
 import "./BookList.css"
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { API_BASE_URL } from "../config/api";
 
 // Displays books with server-side paging, sorting, and category filtering
 function BookList({ selectedCategories }: { selectedCategories: string[] }) 
@@ -11,37 +12,71 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
     const [books, setBooks] = useState<Book[]>([]);
     const [pageSize, setPageSize] = useState<number>(Number(searchParams.get('pageSize')) || 5);
     const [pageNum, setPageNum] = useState<number>(Number(searchParams.get('pageNum')) || 1);
-    const [totalItems, setTotalItems] = useState<number>(0);
     const [totalPages, setTotalPages] = useState<number>(0);
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
     const [loading, setLoading] = useState<boolean>(true);
+    const [loadError, setLoadError] = useState<string>("");
     const navigate = useNavigate();
-
-    useEffect(() => {
-        setPageNum(1);
-    }, [selectedCategories]);
+    const requestIdRef = useRef(0);
 
     // Fetch books from API whenever paging, sorting, or category filters change
     useEffect(() => {
+        const abortController = new AbortController();
+        const currentRequestId = ++requestIdRef.current;
+
         const fetchBooks = async () => {
             
             setLoading(true);
+            setLoadError("");
             const categoryParams = selectedCategories
                 .map((cat) => `categories=${encodeURIComponent(cat)}`)
                 .join('&');
 
-        const response = await fetch(
-            `http://localhost:5221/book/AllBooks?pageSize=${pageSize}&pageNum=${pageNum}&sortOrder=${sortOrder}${selectedCategories.length ? `&${categoryParams}` : ''}`
-        );
-        const data = await response.json();
-        setBooks(data.books);
-        setTotalItems(data.totalNumBooks);
-        setTotalPages(Math.ceil(data.totalNumBooks / pageSize));
-        await new Promise(resolve => setTimeout(resolve, 500));
-        setLoading(false);
-    };
+            try {
+                const response = await fetch(
+                    `${API_BASE_URL}/Book/AllBooks?pageSize=${pageSize}&pageNum=${pageNum}&sortOrder=${sortOrder}${selectedCategories.length ? `&${categoryParams}` : ''}`,
+                    { signal: abortController.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+
+                const data = await response.json();
+                if (currentRequestId !== requestIdRef.current) {
+                    return;
+                }
+
+                // If a new filter leaves the user on an out-of-range page,
+                // jump back to page 1 and refetch instead of showing empty results.
+                if (data.totalNumBooks > 0 && data.books.length === 0 && pageNum > 1) {
+                    setPageNum(1);
+                    return;
+                }
+
+                setBooks(data.books);
+                setTotalPages(Math.ceil(data.totalNumBooks / pageSize));
+                await new Promise(resolve => setTimeout(resolve, 500));
+            } catch (error) {
+                if (abortController.signal.aborted) {
+                    return;
+                }
+                console.error("Failed to load books:", error);
+                setBooks([]);
+                setTotalPages(0);
+                setLoadError("Unable to load books right now. Please refresh and try again.");
+            } finally {
+                if (currentRequestId === requestIdRef.current) {
+                    setLoading(false);
+                }
+            }
+        };
 
         fetchBooks();
+
+        return () => {
+            abortController.abort();
+        };
     }, [pageSize, pageNum, sortOrder, selectedCategories]);
 
     return (
@@ -71,6 +106,8 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
                             <span className="visually-hidden">Loading...</span>
                         </div>
                     </div>
+                ) : loadError ? (
+                    <p className="text-danger text-center my-4">{loadError}</p>
                 ) : books.length === 0 ? (
                     <p className="text-secondary text-center my-4">No books match the selected categories.</p>
                 ) : (

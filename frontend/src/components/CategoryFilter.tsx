@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { API_BASE_URL } from '../config/api';
 // import './BookFilter.css';
 
 // Fetches book categories from the API and renders checkboxes for filtering
@@ -16,7 +17,7 @@ function CategoryFilter({
         const fetchCategories = async () => {
             try {
                 const response = await fetch(
-                    'http://localhost:5221/book/GetCategories'
+                    `${API_BASE_URL}/Book/GetCategories`
                 );
                 const data = await response.json();
                 console.log('Fetched categories:', data);

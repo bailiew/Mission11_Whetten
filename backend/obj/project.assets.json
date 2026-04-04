@@ -2504,7 +2504,7 @@
     ]
   },
   "packageFolders": {
-    "/Users/bailiewhetten/.nuget/packages/": {}
+    "/var/folders/cj/xfbq11450dg4f0dkjhj3gnlw0000gn/T/cursor-sandbox-cache/2e97addb991da7bbe8708eaf102ee2c0/nuget": {}
   },
   "project": {
     "version": "1.0.0",
@@ -2512,7 +2512,7 @@
       "projectUniqueName": "/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/Bookstore.API.csproj",
       "projectName": "Bookstore.API",
       "projectPath": "/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/Bookstore.API.csproj",
-      "packagesPath": "/Users/bailiewhetten/.nuget/packages/",
+      "packagesPath": "/var/folders/cj/xfbq11450dg4f0dkjhj3gnlw0000gn/T/cursor-sandbox-cache/2e97addb991da7bbe8708eaf102ee2c0/nuget",
       "outputPath": "/Users/bailiewhetten/Desktop/Mission11_Whetten/backend/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
@@ -3007,5 +3007,13 @@
         }
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Error occurred while getting package vulnerability data: Access to the path '/Users/bailiewhetten/.local/share/NuGet/http-cache/670c1461c29885f9aa22c281d8b7da90845b38e4$ps:_api.nuget.org_v3_index.json/vuln_index.dat-new' is denied."
+    }
+  ]
 }
