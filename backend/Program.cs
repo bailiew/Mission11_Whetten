@@ -15,6 +15,7 @@ builder.Services.AddDbContext<BookDbContext>(options =>
 
 // Allow frontend app to call this API from a different origin
 var configuredOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+// Normalize origins so accidental trailing slashes do not break CORS matching.
 var allowedOrigins = configuredOrigins
     .Where(origin => !string.IsNullOrWhiteSpace(origin))
     .Select(origin => origin.Trim().TrimEnd('/'))
@@ -25,6 +26,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendPolicy", policy =>
     {
+        // Mission deployment uses explicit frontend origins (not wildcard) with credentials.
         policy
             .WithOrigins(allowedOrigins)
             .AllowAnyHeader()

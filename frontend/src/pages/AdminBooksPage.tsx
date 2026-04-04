@@ -26,6 +26,7 @@ const emptyForm: BookFormState = {
   price: "",
 };
 
+// Admin CRUD page used in Mission 13 to manage books.
 function AdminBooksPage() {
   const [books, setBooks] = useState<Book[]>([]);
   const [form, setForm] = useState<BookFormState>(emptyForm);
@@ -35,8 +36,10 @@ function AdminBooksPage() {
   const [message, setMessage] = useState<string>("");
   const [error, setError] = useState<string>("");
 
+  // True when the form should update an existing record instead of creating one.
   const isEditing = useMemo(() => editingBookId !== null, [editingBookId]);
 
+  // Pulls a large first page so admins can edit/delete from one table view.
   const loadBooks = async () => {
     setLoading(true);
     setError("");
@@ -58,6 +61,7 @@ function AdminBooksPage() {
     loadBooks();
   }, []);
 
+  // Loads selected book data into the form for edit mode.
   const startEdit = (book: Book) => {
     setEditingBookId(book.bookID);
     setForm({
@@ -83,6 +87,7 @@ function AdminBooksPage() {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
+  // Converts form strings into the API payload shape.
   const buildPayload = () => ({
     bookID: editingBookId ?? 0,
     title: form.title.trim(),
@@ -133,6 +138,7 @@ function AdminBooksPage() {
     try {
       const payload = buildPayload();
       const isUpdate = editingBookId !== null;
+      // Route + method switch based on add vs edit mode.
       const url = isUpdate
         ? `${API_BASE_URL}/Book/UpdateBook/${editingBookId}`
         : `${API_BASE_URL}/Book/AddBook`;
@@ -152,6 +158,7 @@ function AdminBooksPage() {
 
       setMessage(isUpdate ? "Book updated successfully." : "Book added successfully.");
       resetForm();
+      // Refresh table immediately so admins see the latest data.
       await loadBooks();
     } catch {
       setError("Unable to save changes. Please try again.");
@@ -174,6 +181,7 @@ function AdminBooksPage() {
       }
 
       if (editingBookId === bookId) {
+        // If the current edit target is deleted, clear edit mode.
         resetForm();
       }
 

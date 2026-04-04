@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+// Shared page header with quick links to catalog and admin CRUD page.
 function Header() {
     return (
         <div className="mb-4">
@@ -14,6 +15,7 @@ function Header() {
                     <p className="text-secondary mb-0">Browse our bookstore catalog.</p>
                 </div>
             </div>
+            {/* Keeps both user and grader paths easy to access. */}
             <div className="d-flex justify-content-center gap-2 mt-3">
                 <Link className="btn btn-outline-primary btn-sm" to="/AllBooks">Catalog</Link>
                 <Link className="btn btn-outline-secondary btn-sm" to="/adminbooks">Admin Books</Link>

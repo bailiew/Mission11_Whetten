@@ -17,10 +17,12 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
     const [loading, setLoading] = useState<boolean>(true);
     const [loadError, setLoadError] = useState<string>("");
     const navigate = useNavigate();
+    // Tracks the newest fetch so older responses can't overwrite fresh state.
     const requestIdRef = useRef(0);
 
     // Fetch books from API whenever paging, sorting, or category filters change
     useEffect(() => {
+        // Abort any in-flight request when dependencies change.
         const abortController = new AbortController();
         const currentRequestId = ++requestIdRef.current;
 
@@ -58,6 +60,7 @@ function BookList({ selectedCategories }: { selectedCategories: string[] })
                 setTotalPages(Math.ceil(data.totalNumBooks / pageSize));
                 await new Promise(resolve => setTimeout(resolve, 500));
             } catch (error) {
+                // Ignore expected cancellation errors when a new request replaces this one.
                 if (abortController.signal.aborted) {
                     return;
                 }

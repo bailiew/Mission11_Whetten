@@ -73,6 +73,7 @@ public class BookController : ControllerBase
         return Ok(book);
     }
 
+    // Adds a new book record from the admin page form.
     [HttpPost("AddBook")]
     public IActionResult AddBook([FromBody] Book newBook)
     {
@@ -87,6 +88,7 @@ public class BookController : ControllerBase
         return CreatedAtAction(nameof(GetBookById), new { id = newBook.BookID }, newBook);
     }
 
+    // Updates an existing book selected in the admin table.
     [HttpPut("UpdateBook/{id}")]
     public IActionResult UpdateBook(int id, [FromBody] Book updatedBook)
     {
@@ -116,6 +118,7 @@ public class BookController : ControllerBase
         return Ok(existingBook);
     }
 
+    // Removes a book from the catalog by id.
     [HttpDelete("DeleteBook/{id}")]
     public IActionResult DeleteBook(int id)
     {

@@ -16,6 +16,7 @@ function App() {
           <Route path="/AllBooks" element={<BooksPage />} />
           <Route path="/addToCart/:title/:bookId/:price" element={<AddToCartPage />} />
           <Route path="/cart" element={<CartPage />} />
+          {/* Required Mission 13 admin route for add/edit/delete book management. */}
           <Route path="/adminbooks" element={<AdminBooksPage />} />
         </Routes>
       </Router>
